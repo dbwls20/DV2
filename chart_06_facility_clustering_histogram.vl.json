@@ -1,0 +1,342 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#ffffff",
+  "title": {
+    "text": "Facility Supply vs Pedestrian Demand",
+    "subtitle": "The lines divide areas by whether they are above or below average on demand and supply",
+    "anchor": "middle",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 24,
+    "subtitleFontSize": 16,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "width": "container",
+  "height": 500,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "x": 12000,
+            "y": 108,
+            "label": "Lower demand\nHigh supply"
+          },
+          {
+            "x": 245000,
+            "y": 108,
+            "label": "Higher demand\nHigh supply"
+          },
+          {
+            "x": 12000,
+            "y": 23,
+            "label": "Lower demand\nLower supply"
+          },
+          {
+            "x": 245000,
+            "y": 23,
+            "label": "Higher demand\nLower supply"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "lineBreak": "\n",
+        "lineHeight": 16,
+        "color": "#7b858c",
+        "opacity": 0.7
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative",
+          "scale": {
+            "type": "sqrt",
+            "domain": [
+              0,
+              720000
+            ]
+          }
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              135
+            ]
+          }
+        },
+        "text": {
+          "field": "label",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "median_demand": 40760
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "stroke": "#4a5568",
+        "strokeWidth": 2,
+        "strokeDash": [
+          6,
+          5
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "median_demand",
+          "type": "quantitative",
+          "scale": {
+            "type": "sqrt",
+            "domain": [
+              0,
+              720000
+            ]
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "median_facilities": 58
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "stroke": "#4a5568",
+        "strokeWidth": 2,
+        "strokeDash": [
+          6,
+          5
+        ]
+      },
+      "encoding": {
+        "y": {
+          "field": "median_facilities",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              135
+            ]
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "precinct_student_friendly_summary.csv"
+      },
+      "transform": [
+        {
+          "calculate": "toNumber(datum.pedestrian_daily_total)",
+          "as": "demand_num"
+        },
+        {
+          "calculate": "toNumber(datum.facility_count)",
+          "as": "facility_num"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "size": 380,
+        "opacity": 0.82,
+        "stroke": "#ffffff",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "demand_num",
+          "type": "quantitative",
+          "title": "Pedestrian demand (average daily total, sqrt scale)",
+          "scale": {
+            "type": "sqrt",
+            "domain": [
+              0,
+              720000
+            ]
+          },
+          "axis": {
+            "grid": true,
+            "labelFontSize": 15,
+            "titleFontSize": 16,
+            "titleFontWeight": "bold",
+            "format": "~s"
+          }
+        },
+        "y": {
+          "field": "facility_num",
+          "type": "quantitative",
+          "title": "Free facility count",
+          "scale": {
+            "domain": [
+              0,
+              135
+            ]
+          },
+          "axis": {
+            "grid": true,
+            "labelFontSize": 15,
+            "titleFontSize": 16,
+            "titleFontWeight": "bold"
+          }
+        },
+        "color": {
+          "field": "support_level",
+          "type": "nominal",
+          "title": "Support level",
+          "scale": {
+            "domain": [
+              "Strong support",
+              "Mixed support",
+              "Pressure area"
+            ],
+            "range": [
+              "#2E86C1",
+              "#3D9970",
+              "#D55E00"
+            ]
+          },
+          "legend": {
+            "orient": "right"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "precinct",
+            "type": "nominal",
+            "title": "Precinct"
+          },
+          {
+            "field": "demand_num",
+            "type": "quantitative",
+            "title": "Pedestrian demand",
+            "format": ",.0f"
+          },
+          {
+            "field": "facility_num",
+            "type": "quantitative",
+            "title": "Facilities"
+          },
+          {
+            "field": "support_level",
+            "type": "nominal",
+            "title": "Support level"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "precinct_student_friendly_summary.csv"
+      },
+      "transform": [
+        {
+          "calculate": "toNumber(datum.pedestrian_daily_total)",
+          "as": "demand_num"
+        },
+        {
+          "calculate": "toNumber(datum.facility_count)",
+          "as": "facility_num"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 12,
+        "dy": -9,
+        "fontSize": 15,
+        "fontWeight": "bold",
+        "color": "#26313a"
+      },
+      "encoding": {
+        "x": {
+          "field": "demand_num",
+          "type": "quantitative",
+          "scale": {
+            "type": "sqrt",
+            "domain": [
+              0,
+              720000
+            ]
+          }
+        },
+        "y": {
+          "field": "facility_num",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              135
+            ]
+          }
+        },
+        "text": {
+          "field": "precinct",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "x": "shared",
+      "y": "shared"
+    }
+  },
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 24,
+      "subtitleFontSize": 16,
+      "anchor": "middle",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "domainColor": "#7f8a92",
+      "tickColor": "#7f8a92",
+      "labelFontSize": 15,
+      "titleFontSize": 16,
+      "titleFontWeight": "bold"
+    },
+    "legend": {
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleColor": "#384046",
+      "labelColor": "#384046",
+      "labelFontSize": 15,
+      "titleFontSize": 16
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

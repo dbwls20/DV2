@@ -1,0 +1,207 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#ffffff",
+  "title": {
+    "text": "Pedestrian Demand and Facility Supply by Precinct",
+    "subtitle": "Where the two lines spread apart, demand is much higher than the number of facilities",
+    "anchor": "start",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 22,
+    "subtitleFontSize": 14,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "data": {
+    "url": "precinct_student_friendly_summary.csv"
+  },
+  "width": "container",
+  "height": 540,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.pedestrian_daily_total)",
+      "as": "demand_num"
+    },
+    {
+      "calculate": "toNumber(datum.facility_count)",
+      "as": "facility_num"
+    },
+    {
+      "calculate": "toNumber(datum.gap_score)",
+      "as": "gap_num"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "point": true,
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "precinct",
+          "type": "nominal",
+          "sort": {
+            "field": "demand_num",
+            "order": "descending"
+          },
+          "title": "Precinct"
+        },
+        "y": {
+          "field": "demand_num",
+          "type": "quantitative",
+          "title": "Average daily pedestrian movements",
+          "axis": {
+            "titleColor": "#2E86C1",
+            "format": "~s"
+          }
+        },
+        "color": {
+          "datum": "Pedestrian demand",
+          "type": "nominal",
+          "title": "Metric",
+          "scale": {
+            "domain": [
+              "Pedestrian demand",
+              "Facility count"
+            ],
+            "range": [
+              "#2E86C1",
+              "#3D9970"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "precinct",
+            "type": "nominal",
+            "title": "Precinct"
+          },
+          {
+            "field": "demand_num",
+            "type": "quantitative",
+            "title": "Pedestrian demand",
+            "format": ",.0f"
+          },
+          {
+            "field": "facility_num",
+            "type": "quantitative",
+            "title": "Facilities"
+          },
+          {
+            "field": "gap_num",
+            "type": "quantitative",
+            "title": "Gap score"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "point": true,
+        "strokeWidth": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "precinct",
+          "type": "nominal",
+          "sort": {
+            "field": "demand_num",
+            "order": "descending"
+          },
+          "title": "Precinct"
+        },
+        "y": {
+          "field": "facility_num",
+          "type": "quantitative",
+          "title": "Free facilities",
+          "axis": {
+            "orient": "right",
+            "titleColor": "#3D9970"
+          }
+        },
+        "color": {
+          "datum": "Facility count",
+          "type": "nominal",
+          "title": "Metric",
+          "scale": {
+            "domain": [
+              "Pedestrian demand",
+              "Facility count"
+            ],
+            "range": [
+              "#2E86C1",
+              "#3D9970"
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "precinct",
+            "type": "nominal",
+            "title": "Precinct"
+          },
+          {
+            "field": "demand_num",
+            "type": "quantitative",
+            "title": "Pedestrian demand",
+            "format": ",.0f"
+          },
+          {
+            "field": "facility_num",
+            "type": "quantitative",
+            "title": "Facilities"
+          },
+          {
+            "field": "gap_num",
+            "type": "quantitative",
+            "title": "Gap score"
+          }
+        ]
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "y": "independent"
+    }
+  },
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 22,
+      "subtitleFontSize": 14,
+      "anchor": "start",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "legend": {
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleColor": "#384046",
+      "labelColor": "#384046",
+      "orient": "right",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

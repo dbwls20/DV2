@@ -1,0 +1,260 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#ffffff",
+  "title": {
+    "text": "When Do Precincts Peak?",
+    "subtitle": "One dot per precinct, summarising sensor peak times",
+    "anchor": "start",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 22,
+    "subtitleFontSize": 14,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "data": {
+    "url": "pedestrian_activity_summary_april_2026_cleaned.csv"
+  },
+  "width": "container",
+  "height": 420,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "transform": [
+    {
+      "filter": "datum.hour == datum.peak_hour"
+    },
+    {
+      "calculate": "toNumber(datum.peak_hour)",
+      "as": "peak_hour_num"
+    },
+    {
+      "calculate": "toNumber(datum.peak_hour_average_count)",
+      "as": "peak_hour_count_num"
+    },
+    {
+      "calculate": "toNumber(datum.average_daily_total)",
+      "as": "daily_total_num"
+    },
+    {
+      "calculate": "toNumber(datum.longitude)",
+      "as": "lon"
+    },
+    {
+      "calculate": "toNumber(datum.latitude)",
+      "as": "lat"
+    },
+    {
+      "calculate": "datum.lon < 144.952 && datum.lat < -37.812 ? 'Docklands' : datum.lat < -37.821 ? 'Southbank' : datum.lat > -37.805 && datum.lon < 144.975 ? 'Carlton' : datum.lon > 144.975 ? 'East Melbourne' : datum.lon < 144.958 ? 'Flagstaff / West CBD' : 'CBD Core'",
+      "as": "precinct_label"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "mean",
+          "field": "peak_hour_num",
+          "as": "avg_peak_hour"
+        },
+        {
+          "op": "count",
+          "as": "sensor_count"
+        },
+        {
+          "op": "sum",
+          "field": "daily_total_num",
+          "as": "total_daily_activity"
+        },
+        {
+          "op": "mean",
+          "field": "peak_hour_count_num",
+          "as": "avg_peak_hour_count"
+        }
+      ],
+      "groupby": [
+        "precinct_label"
+      ]
+    },
+    {
+      "calculate": "8",
+      "as": "baseline_hour"
+    },
+    {
+      "calculate": "format(datum.avg_peak_hour, '.1f') + ':00'",
+      "as": "peak_label"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 4,
+        "opacity": 0.45
+      },
+      "encoding": {
+        "y": {
+          "field": "precinct_label",
+          "type": "nominal",
+          "title": "Precinct",
+          "sort": {
+            "field": "avg_peak_hour",
+            "order": "ascending"
+          }
+        },
+        "x": {
+          "field": "baseline_hour",
+          "type": "quantitative",
+          "title": "Average peak hour of day",
+          "scale": {
+            "domain": [
+              8,
+              20
+            ]
+          },
+          "axis": {
+            "tickMinStep": 1
+          }
+        },
+        "x2": {
+          "field": "avg_peak_hour"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.precinct_label === 'Flagstaff / West CBD'",
+            "value": "#E07A5F"
+          },
+          "value": "#2E86C1"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "size": 280,
+        "opacity": 0.9,
+        "stroke": "#ffffff",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "precinct_label",
+          "type": "nominal",
+          "title": "Precinct",
+          "sort": {
+            "field": "avg_peak_hour",
+            "order": "ascending"
+          }
+        },
+        "x": {
+          "field": "avg_peak_hour",
+          "type": "quantitative",
+          "title": "Average peak hour of day",
+          "scale": {
+            "domain": [
+              8,
+              20
+            ]
+          },
+          "axis": {
+            "tickMinStep": 1
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.precinct_label === 'Flagstaff / West CBD'",
+            "value": "#E07A5F"
+          },
+          "value": "#2E86C1"
+        },
+        "tooltip": [
+          {
+            "field": "precinct_label",
+            "type": "nominal",
+            "title": "Precinct"
+          },
+          {
+            "field": "avg_peak_hour",
+            "type": "quantitative",
+            "title": "Average peak hour",
+            "format": ".1f"
+          },
+          {
+            "field": "sensor_count",
+            "type": "quantitative",
+            "title": "Sensors summarised"
+          },
+          {
+            "field": "total_daily_activity",
+            "type": "quantitative",
+            "title": "Total daily pedestrian activity",
+            "format": ",.0f"
+          },
+          {
+            "field": "avg_peak_hour_count",
+            "type": "quantitative",
+            "title": "Avg peak-hour count",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 14,
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "color": "#2f3437"
+      },
+      "encoding": {
+        "y": {
+          "field": "precinct_label",
+          "type": "nominal",
+          "sort": {
+            "field": "avg_peak_hour",
+            "order": "ascending"
+          }
+        },
+        "x": {
+          "field": "avg_peak_hour",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              8,
+              20
+            ]
+          }
+        },
+        "text": {
+          "field": "peak_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 22,
+      "subtitleFontSize": 14,
+      "anchor": "start",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

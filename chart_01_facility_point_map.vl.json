@@ -1,0 +1,267 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 540,
+  "background": "#eef0f1",
+  "title": {
+    "text": "Distribution of Student-Free Facilities in Central Melbourne",
+    "subtitle": "Each dot is one free facility. Denser areas have more student support.",
+    "anchor": "start",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 22,
+    "subtitleFontSize": 14,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "projection": {
+    "type": "mercator",
+    "center": [
+      144.962,
+      -37.813
+    ],
+    "scale": 470000
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "melbourne_central_osm_roads.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "#b8c0c6",
+        "strokeWidth": 2.9,
+        "opacity": 0.95,
+        "clip": true
+      }
+    },
+    {
+      "data": {
+        "url": "melbourne_central_osm_roads.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "#8f9aa3",
+        "strokeWidth": 3.4,
+        "opacity": 0.7,
+        "clip": true
+      },
+      "transform": [
+        {
+          "filter": "datum.properties.road_class === 'major'"
+        }
+      ]
+    },
+    {
+      "data": {
+        "url": "melbourne_central_osm_roads.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "#ffffff",
+        "strokeWidth": 1.45,
+        "opacity": 0.98,
+        "clip": true
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "DOCKLANDS",
+            "longitude": 144.944,
+            "latitude": -37.8155
+          },
+          {
+            "name": "MELBOURNE",
+            "longitude": 144.963,
+            "latitude": -37.8132
+          },
+          {
+            "name": "CARLTON",
+            "longitude": 144.963,
+            "latitude": -37.8005
+          },
+          {
+            "name": "NORTH MELBOURNE",
+            "longitude": 144.946,
+            "latitude": -37.801
+          },
+          {
+            "name": "SOUTHBANK",
+            "longitude": 144.963,
+            "latitude": -37.824
+          },
+          {
+            "name": "EAST MELBOURNE",
+            "longitude": 144.982,
+            "latitude": -37.813
+          },
+          {
+            "name": "FITZROY",
+            "longitude": 144.979,
+            "latitude": -37.799
+          },
+          {
+            "name": "COLLINGWOOD",
+            "longitude": 144.988,
+            "latitude": -37.804
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "font": "Inter, Arial, sans-serif",
+        "fontSize": 15,
+        "fontWeight": "bold",
+        "color": "#727b82",
+        "opacity": 0.9
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "data": {
+        "url": "student_free_facilities_map_ready_v4.csv"
+      },
+      "transform": [
+        {
+          "calculate": "toNumber(datum.longitude)",
+          "as": "lon"
+        },
+        {
+          "calculate": "toNumber(datum.latitude)",
+          "as": "lat"
+        },
+        {
+          "calculate": "'Free facility'",
+          "as": "legend_item"
+        },
+        {
+          "calculate": "datum.facility_type === 'drinking_fountain' ? 'Drinking fountain' : datum.facility_type === 'toilet' ? 'Toilet' : datum.facility_type === 'study_place' ? 'Study place' : datum.facility_type",
+          "as": "facility_type_label"
+        },
+        {
+          "calculate": "datum.student_need_category === 'water' ? 'Water' : datum.student_need_category === 'basic_need' ? 'Toilets' : datum.student_need_category === 'study_rest' ? 'Study places' : datum.student_need_category",
+          "as": "need_label"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "size": 110,
+        "stroke": "#ffffff",
+        "strokeWidth": 1.5,
+        "opacity": 0.78,
+        "clip": true
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "legend_item",
+          "type": "nominal",
+          "title": "Legend",
+          "scale": {
+            "domain": [
+              "Free facility"
+            ],
+            "range": [
+              "#2E86C1"
+            ]
+          },
+          "legend": {
+            "orient": "bottom-left",
+            "columns": 3
+          }
+        },
+        "tooltip": [
+          {
+            "field": "facility_name",
+            "type": "nominal",
+            "title": "Facility"
+          },
+          {
+            "field": "facility_type_label",
+            "type": "nominal",
+            "title": "Type"
+          },
+          {
+            "field": "need_label",
+            "type": "nominal",
+            "title": "Student need"
+          }
+        ]
+      }
+    }
+  ],
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 22,
+      "subtitleFontSize": 14,
+      "anchor": "start",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "legend": {
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleColor": "#384046",
+      "labelColor": "#384046",
+      "orient": "right",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#ffffff",
+  "title": {
+    "text": "Toilets by Precinct",
+    "subtitle": "Use the buttons above to switch between water, toilets, and study places",
+    "anchor": "middle",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 24,
+    "subtitleFontSize": 16,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "data": {
+    "url": "precinct_student_friendly_summary.csv"
+  },
+  "width": "container",
+  "height": 500,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.toilet_count)",
+      "as": "facility_value"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 4,
+        "color": "#E07A5F"
+      },
+      "encoding": {
+        "y": {
+          "field": "precinct",
+          "type": "nominal",
+          "sort": {
+            "field": "facility_value",
+            "order": "descending"
+          },
+          "title": null,
+          "axis": {
+            "labelFontSize": 16,
+            "labelFontWeight": "bold"
+          }
+        },
+        "x": {
+          "field": "facility_value",
+          "type": "quantitative",
+          "title": "Number of toilets",
+          "scale": {
+            "domain": [
+              0,
+              26
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "precinct",
+            "title": "Precinct"
+          },
+          {
+            "field": "facility_value",
+            "type": "quantitative",
+            "title": "Toilets"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 8,
+        "fontSize": 15,
+        "fontWeight": "bold",
+        "color": "#1f2937"
+      },
+      "encoding": {
+        "y": {
+          "field": "precinct",
+          "type": "nominal",
+          "sort": {
+            "field": "facility_value",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "facility_value",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "facility_value",
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 24,
+      "subtitleFontSize": 16,
+      "anchor": "middle",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 15,
+      "titleFontSize": 16,
+      "titleFontWeight": "bold"
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

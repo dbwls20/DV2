@@ -1,0 +1,136 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 430,
+  "background": "#ffffff",
+  "title": {
+    "text": "Facility Share by Student Need",
+    "anchor": "middle",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 24,
+    "subtitleFontSize": 16,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "data": {
+    "url": "student_free_facilities_map_ready_v4.csv"
+  },
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "count",
+          "as": "facility_count"
+        }
+      ],
+      "groupby": [
+        "student_need_category"
+      ]
+    },
+    {
+      "calculate": "datum.student_need_category === 'water' ? 'Water' : datum.student_need_category === 'basic_need' ? 'Toilets' : datum.student_need_category === 'study_rest' ? 'Study places' : datum.student_need_category",
+      "as": "need_label"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "facility_count",
+          "as": "total_facilities"
+        }
+      ]
+    },
+    {
+      "calculate": "format(datum.facility_count / datum.total_facilities, '.1%')",
+      "as": "percent_label"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "arc",
+        "innerRadius": 62,
+        "outerRadius": 126,
+        "stroke": "#ffffff",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "theta": {
+          "field": "facility_count",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.student_need_category === 'study_rest'",
+            "value": "#E07A5F"
+          },
+          "value": "#2E86C1"
+        },
+        "tooltip": [
+          {
+            "field": "need_label",
+            "type": "nominal",
+            "title": "Student need"
+          },
+          {
+            "field": "facility_count",
+            "type": "quantitative",
+            "title": "Facilities"
+          },
+          {
+            "field": "percent_label",
+            "type": "nominal",
+            "title": "Share"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "radius": 148,
+        "fontSize": 17,
+        "color": "#26313a",
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "theta": {
+          "field": "facility_count",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "percent_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 24,
+      "subtitleFontSize": 16,
+      "anchor": "middle",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 15,
+      "titleFontSize": 16
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

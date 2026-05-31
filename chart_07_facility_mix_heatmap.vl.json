@@ -1,0 +1,176 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Facility Mix by Precinct",
+    "subtitle": "Darker blue means more facilities. Study places (right column) are pale everywhere.",
+    "anchor": "start",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 22,
+    "subtitleFontSize": 14,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "data": {
+    "url": "precinct_student_friendly_summary.csv"
+  },
+  "width": "container",
+  "height": 540,
+  "transform": [
+    {
+      "fold": [
+        "water_count",
+        "toilet_count",
+        "study_count"
+      ],
+      "as": [
+        "facility_need",
+        "facility_count"
+      ]
+    },
+    {
+      "calculate": "datum.facility_need == 'water_count' ? 'Water' : datum.facility_need == 'toilet_count' ? 'Toilets' : 'Study places'",
+      "as": "need_label"
+    },
+    {
+      "calculate": "toNumber(datum.facility_count)",
+      "as": "facility_count_num"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "facility_count_num",
+          "as": "total_facilities"
+        }
+      ],
+      "groupby": [
+        "precinct"
+      ]
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 4
+      },
+      "encoding": {
+        "x": {
+          "field": "need_label",
+          "type": "nominal",
+          "title": null,
+          "sort": [
+            "Water",
+            "Toilets",
+            "Study places"
+          ]
+        },
+        "y": {
+          "field": "precinct",
+          "type": "nominal",
+          "sort": {
+            "field": "total_facilities",
+            "order": "descending"
+          },
+          "title": null
+        },
+        "color": {
+          "field": "facility_count_num",
+          "type": "quantitative",
+          "title": "Facilities",
+          "scale": {
+            "scheme": "blues"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "precinct",
+            "title": "Precinct"
+          },
+          {
+            "field": "need_label",
+            "title": "Need"
+          },
+          {
+            "field": "facility_count_num",
+            "type": "quantitative",
+            "title": "Facilities"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "need_label",
+          "type": "nominal",
+          "sort": [
+            "Water",
+            "Toilets",
+            "Study places"
+          ]
+        },
+        "y": {
+          "field": "precinct",
+          "type": "nominal",
+          "sort": {
+            "field": "total_facilities",
+            "order": "descending"
+          }
+        },
+        "text": {
+          "field": "facility_count_num",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.facility_count_num > 40",
+            "value": "#ffffff"
+          },
+          "value": "#1f2937"
+        }
+      }
+    }
+  ],
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 22,
+      "subtitleFontSize": 14,
+      "anchor": "start",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "legend": {
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleColor": "#384046",
+      "labelColor": "#384046",
+      "orient": "right",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#ffffff",
+  "title": {
+    "text": "Free Facilities Near Busy CBD Activity",
+    "subtitle": "Facilities within 300 m of busy CBD Core sensors",
+    "anchor": "start",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 22,
+    "subtitleFontSize": 14,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "data": {
+    "url": "student_free_facilities_nearest_pedestrian.csv"
+  },
+  "width": "container",
+  "height": 430,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.longitude)",
+      "as": "lon"
+    },
+    {
+      "calculate": "toNumber(datum.latitude)",
+      "as": "lat"
+    },
+    {
+      "calculate": "toNumber(datum.nearest_pedestrian_daily_total)",
+      "as": "nearest_daily_total"
+    },
+    {
+      "calculate": "toNumber(datum.nearest_sensor_distance_m)",
+      "as": "nearest_distance_m"
+    },
+    {
+      "filter": "datum.lon >= 144.955 && datum.lon <= 144.975 && datum.lat >= -37.822 && datum.lat <= -37.806"
+    },
+    {
+      "filter": "datum.nearest_daily_total >= 15000"
+    },
+    {
+      "filter": "datum.nearest_distance_m <= 300"
+    },
+    {
+      "calculate": "datum.facility_type === 'drinking_fountain' ? 'Drinking fountains' : datum.facility_type === 'toilet' ? 'Toilets' : datum.facility_type === 'study_place' ? 'Study places' : datum.facility_type",
+      "as": "facility_label"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "count",
+          "as": "facility_count"
+        },
+        {
+          "op": "mean",
+          "field": "nearest_distance_m",
+          "as": "avg_distance_m"
+        },
+        {
+          "op": "mean",
+          "field": "nearest_daily_total",
+          "as": "avg_nearby_daily_activity"
+        }
+      ],
+      "groupby": [
+        "facility_label"
+      ]
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "facility_count",
+          "as": "total_facilities"
+        }
+      ]
+    },
+    {
+      "calculate": "format(datum.facility_count / datum.total_facilities, '.0%')",
+      "as": "share_label"
+    },
+    {
+      "calculate": "datum.facility_count + ' (' + datum.share_label + ')'",
+      "as": "count_label"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 4
+      },
+      "encoding": {
+        "y": {
+          "field": "facility_label",
+          "type": "nominal",
+          "title": null,
+          "sort": {
+            "field": "facility_count",
+            "order": "descending"
+          },
+          "axis": {
+            "labelFontSize": 15,
+            "labelFontWeight": "bold",
+            "labelLimit": 180
+          }
+        },
+        "x": {
+          "field": "facility_count",
+          "type": "quantitative",
+          "title": "Facilities near busy CBD sensors",
+          "scale": {
+            "domain": [
+              0,
+              18
+            ]
+          },
+          "axis": {
+            "tickMinStep": 1
+          }
+        },
+        "color": {
+          "field": "facility_label",
+          "type": "nominal",
+          "title": "Facility type",
+          "scale": {
+            "domain": [
+              "Drinking fountains",
+              "Toilets",
+              "Study places"
+            ],
+            "range": [
+              "#2E86C1",
+              "#3D9970",
+              "#E07A5F"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "facility_label",
+            "type": "nominal",
+            "title": "Facility type"
+          },
+          {
+            "field": "facility_count",
+            "type": "quantitative",
+            "title": "Facilities"
+          },
+          {
+            "field": "share_label",
+            "type": "nominal",
+            "title": "Share"
+          },
+          {
+            "field": "avg_distance_m",
+            "type": "quantitative",
+            "title": "Avg distance to busy sensor (m)",
+            "format": ",.0f"
+          },
+          {
+            "field": "avg_nearby_daily_activity",
+            "type": "quantitative",
+            "title": "Avg nearby daily activity",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 15,
+        "fontWeight": "bold",
+        "color": "#2f3437"
+      },
+      "encoding": {
+        "y": {
+          "field": "facility_label",
+          "type": "nominal",
+          "sort": {
+            "field": "facility_count",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "facility_count",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              18
+            ]
+          }
+        },
+        "text": {
+          "field": "count_label",
+          "type": "nominal"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 22,
+      "subtitleFontSize": 14,
+      "anchor": "start",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

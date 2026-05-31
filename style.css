@@ -1,0 +1,441 @@
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background-color: #f6f1e8;
+    color: #222;
+    font-size: 17px;
+    margin: 0;
+    padding: 40px 30px 30px 30px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    left: 0;
+    top: 0;
+    z-index: 9999;
+    padding: 8px;
+    background: #2E86C1;
+    color: #fff;
+}
+
+.cdn-error {
+    max-width: 1320px;
+    margin: 0 auto 18px auto;
+    background: #fff5f5;
+    border: 1px solid #E07A5F;
+    border-left: 4px solid #E07A5F;
+    color: #7b341e;
+    padding: 10px 14px;
+    font-size: 1rem;
+}
+
+h1 {
+    font-family: "DM Serif Display", Georgia, serif;
+    text-align: center;
+    font-size: 44px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 35px;
+    color: #444;
+}
+
+.section {
+    background-color: white;
+    border: 1px solid #e2d8c9;
+    border-left: 5px solid #2E86C1;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(64, 52, 37, 0.08);
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+
+h2 {
+    font-family: "DM Serif Display", Georgia, serif;
+    margin-top: 0;
+    font-size: 30px;
+    font-weight: 400;
+    border-bottom: 2px solid #e2e5e7;
+    padding-bottom: 6px;
+    text-align: center;
+}
+
+h3 {
+    margin-top: 0;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.section > p {
+    max-width: 900px;
+    line-height: 1.65;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.method_note {
+    background-color: #eef1f3;
+    color: #4a555c;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+}
+
+p.chart_description {
+    font-size: 0.95rem;
+    color: #4a555c;
+    line-height: 1.65;
+    margin: 0 auto 12px auto;
+    max-width: 980px;
+    text-align: center;
+}
+
+.icon_label {
+    font-size: 15px;
+    color: #667078;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.icon {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+    flex-wrap: wrap;
+}
+
+.icon div {
+    font-size: 18px;
+    background-color: #f6f1e8;
+    border: 1px solid #d6dde3;
+    border-radius: 8px;
+    padding: 15px;
+    width: 130px;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.icon svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: #2E86C1;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chart_full {
+    border: 1px solid #e5e8eb;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(34, 45, 57, 0.06);
+    min-height: 560px;
+    margin-top: 18px;
+    margin-bottom: 14px;
+    padding: 15px;
+    background-color: #ffffff;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.compact_chart {
+    min-height: 500px;
+}
+
+.chart_caption {
+    max-width: 1180px;
+    margin: 8px auto 24px auto;
+    color: #4a555c;
+    font-size: 14px;
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.chart_row .chart_caption {
+    max-width: none;
+    margin: 10px 0 0 0;
+}
+
+.chart_row {
+    display: flex;
+    gap: 20px;
+    margin-top: 18px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.chart_row > .chart_card {
+    flex: 1 1 420px;
+    min-width: 0;
+    min-height: 520px;
+    text-align: center;
+}
+
+.chart_row > .chart_card > div {
+    border: 1px solid #e5e8eb;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(34, 45, 57, 0.06);
+    min-height: 520px;
+    padding: 15px;
+    background-color: #ffffff;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.paired_charts {
+    align-items: stretch;
+    flex-wrap: nowrap;
+}
+
+.paired_charts > .chart_card {
+    display: flex;
+    flex-direction: column;
+    min-height: 560px;
+}
+
+.paired_charts > .chart_card > div {
+    flex: 1;
+    min-height: 440px;
+}
+
+.single_chart_row > .chart_card {
+    max-width: 760px;
+}
+
+.facility_switch {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 10px auto 4px auto;
+    padding: 6px;
+    background: #edf2f6;
+    border: 1px solid #d6dde3;
+    border-radius: 8px;
+}
+
+.facility_supply_button {
+    min-width: 132px;
+    border: 0;
+    border-radius: 6px;
+    padding: 11px 16px;
+    background: transparent;
+    color: #23313d;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.facility_supply_button.is-active {
+    background: #2E86C1;
+    color: #fff;
+}
+
+.facility_supply_button:focus-visible {
+    outline: 3px solid rgba(46, 134, 193, 0.35);
+    outline-offset: 2px;
+}
+
+.chart_loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 360px;
+    width: 100%;
+    color: #9ca3af;
+    font-size: 1rem;
+}
+
+p.chart_error {
+    background: #fff5f5;
+    border-left: 4px solid #E07A5F;
+    padding: 10px 14px;
+    color: #7b341e;
+    font-size: 1rem;
+    border-radius: 4px;
+    margin: 0;
+}
+
+.vega-embed {
+    width: 100%;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.vega-embed svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.conclusion_box {
+    border: 1px solid #c0a060;
+    border-left: 6px solid #c0a060;
+    background-color: #fdf8ef;
+    padding: 18px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.conclusion_box p {
+    max-width: 980px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+blockquote.insight {
+    font-style: italic;
+    max-width: 1320px;
+    margin: 24px auto;
+    padding: 14px 16px;
+    padding-left: 16px;
+    background: #f0f6fc;
+    border-left: 4px solid #2E86C1;
+    border-radius: 0 6px 6px 0;
+    color: #374151;
+    font-size: 17px;
+    line-height: 1.45;
+    font-weight: 400;
+}
+
+footer {
+    max-width: 1320px;
+    margin: 30px auto 0 auto;
+    padding: 18px 20px;
+    border-top: 1px solid #d4cbbd;
+    color: #444;
+    font-size: 15px;
+}
+
+.stat_callout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff5f0;
+    border: 2px solid #E07A5F;
+    border-radius: 8px;
+    padding: 20px 28px;
+    margin: 24px auto 0 auto;
+    max-width: 420px;
+    text-align: center;
+}
+
+.stat_number {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-size: 72px;
+    color: #E07A5F;
+    line-height: 1;
+}
+
+.stat_label {
+    font-size: 17px;
+    color: #374151;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+footer p {
+    margin: 4px 0;
+    font-size: 15px;
+}
+
+footer a {
+    color: #2E86C1;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    body {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .chart_row {
+        display: block;
+    }
+
+    .paired_charts {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chart_row > .chart_card {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .chart_row {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .chart_card {
+        width: 100%;
+    }
+
+    .facility_switch {
+        display: flex;
+        width: 100%;
+    }
+
+    .facility_supply_button {
+        min-width: 0;
+        flex: 1;
+        font-size: 15px;
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .chart_full,
+    .chart_row > .chart_card > div,
+    .compact_chart {
+        min-height: 420px;
+    }
+
+    .stat_number {
+        font-size: 58px;
+    }
+}

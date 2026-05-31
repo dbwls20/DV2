@@ -1,0 +1,209 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "background": "#ffffff",
+  "title": {
+    "text": "Student-Friendly Rank Across Support Outcomes",
+    "subtitle": "Near the top means stronger facilities, lower pedestrian pressure, or a smaller support gap",
+    "anchor": "start",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 22,
+    "subtitleFontSize": 14,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "data": {
+    "url": "precinct_student_friendly_summary.csv"
+  },
+  "width": "container",
+  "height": 540,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum.facility_count)",
+      "as": "facility_num"
+    },
+    {
+      "calculate": "toNumber(datum.pedestrian_daily_total)",
+      "as": "demand_num"
+    },
+    {
+      "calculate": "toNumber(datum.gap_score)",
+      "as": "gap_num"
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "facility_rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "facility_num",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "low_pressure_rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "demand_num",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "gap_support_rank"
+        }
+      ],
+      "sort": [
+        {
+          "field": "gap_num",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "fold": [
+        "facility_rank",
+        "low_pressure_rank",
+        "gap_support_rank"
+      ],
+      "as": [
+        "rank_field",
+        "rank_value"
+      ]
+    },
+    {
+      "calculate": "datum.rank_field === 'facility_rank' ? 'Facility support' : datum.rank_field === 'low_pressure_rank' ? 'Low pedestrian pressure' : 'Gap support'",
+      "as": "dimension"
+    },
+    {
+      "calculate": "toNumber(datum.rank_value)",
+      "as": "rank_num"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "point": {
+      "filled": true,
+      "size": 80,
+      "stroke": "#ffffff",
+      "strokeWidth": 1.5
+    },
+    "strokeWidth": 2.5
+  },
+  "encoding": {
+    "x": {
+      "field": "dimension",
+      "type": "ordinal",
+      "title": null,
+      "sort": [
+        "Facility support",
+        "Low pedestrian pressure",
+        "Gap support"
+      ]
+    },
+    "y": {
+      "field": "rank_num",
+      "type": "quantitative",
+      "title": "Student-friendly rank (1 = best)",
+      "scale": {
+        "domain": [
+          1,
+          6
+        ],
+        "reverse": true
+      },
+      "axis": {
+        "tickMinStep": 1
+      }
+    },
+    "color": {
+      "field": "precinct",
+      "type": "nominal",
+      "title": "Precinct",
+      "scale": {
+        "scheme": "tableau10"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "precinct",
+        "type": "nominal",
+        "title": "Precinct"
+      },
+      {
+        "field": "dimension",
+        "type": "nominal",
+        "title": "Dimension"
+      },
+      {
+        "field": "rank_num",
+        "type": "quantitative",
+        "title": "Student-friendly rank"
+      },
+      {
+        "field": "facility_num",
+        "type": "quantitative",
+        "title": "Facilities"
+      },
+      {
+        "field": "demand_num",
+        "type": "quantitative",
+        "title": "Pedestrian activity (demand proxy)",
+        "format": ",.0f"
+      },
+      {
+        "field": "gap_num",
+        "type": "quantitative",
+        "title": "Supply-demand gap score (lower is better)"
+      }
+    ]
+  },
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 22,
+      "subtitleFontSize": 14,
+      "anchor": "start",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "legend": {
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleColor": "#384046",
+      "labelColor": "#384046",
+      "orient": "right",
+      "labelFontSize": 13,
+      "titleFontSize": 14
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}

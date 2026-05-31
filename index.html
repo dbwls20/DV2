@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="description" content="FIT2179 Data Visualisation 2 - A Students Day in Melbourne"/>
+<title>A Student's Day in Melbourne</title>
+<link href="data:," rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<script>
+        function showCdnError() {
+            const insertBanner = function () {
+                if (document.querySelector(".cdn-error")) {
+                    return;
+                }
+                document.body.insertAdjacentHTML(
+                    "afterbegin",
+                    '<div class="cdn-error" role="alert">Chart library failed to load. Please check your internet connection.</div>'
+                );
+            };
+
+            if (document.body) {
+                insertBanner();
+            } else {
+                document.addEventListener("DOMContentLoaded", insertBanner, { once: true });
+            }
+        }
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/vega@5" onerror="showCdnError()"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5" onerror="showCdnError()"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6" onerror="showCdnError()"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<h1>A Student's Day in Melbourne</h1>
+<p class="subtitle">
+        Can students spend a full day in Melbourne city centre without paying for space?
+    </p>
+<main id="main-content" role="main">
+<div class="section">
+<h2>Introduction</h2>
+<p>
+            I wanted to find out if a student could spend a whole day in the city
+            without spending money on a place to sit, study, or take a break. I compare
+            free facilities with pedestrian activity to see which areas feel more
+            student-friendly.
+        </p>
+</div>
+<div class="section">
+<h2>What counts as student-friendly?</h2>
+<p>
+            I looked at basic no-cost support students need across a day: toilets,
+            drinking water, places to study or pause, and how much pedestrian demand each
+            area carries. Pedestrian counts are used as a pedestrian demand proxy, not a
+            direct measure of comfort, safety, or student experience. The final mapped facility analysis
+            focuses on the three consistently available categories: drinking water, toilets,
+            and study places; rest needs are discussed through the shortage of study and
+            pause spaces rather than mapped as a separate dataset.
+        </p>
+<p class="icon_label">Things I looked for:</p>
+<div class="icon">
+    <div>
+        <span class="emoji_icon" role="img" aria-label="Toilet icon">🚻</span><br>
+        Toilet
+    </div>
+
+    <div>
+        <span class="emoji_icon" role="img" aria-label="Drinking water icon">💧</span><br>
+        Drinking Water
+    </div>
+
+    <div>
+        <span class="emoji_icon" role="img" aria-label="Study space icon">📚</span><br>
+        Study Space
+    </div>
+
+    <div>
+        <span class="emoji_icon" role="img" aria-label="Study or pause icon">🪑</span><br>
+        Study / Pause
+    </div>
+
+    <div>
+        <span class="emoji_icon" role="img" aria-label="Pedestrian demand proxy icon">🚶</span><br>
+        Demand Proxy
+    </div>
+</div>
+</div>
+<div class="section">
+<h2>Morning arrival: free facility locations</h2>
+<p>
+            First, I mapped out where all the free facilities are. Then I broke them down
+            by type: water, toilets, and study spots, so you can see which precincts are
+            best supplied.
+        </p>
+<p class="chart_description">This map shows every free student-supporting facility across central Melbourne. Each blue dot is one facility.</p>
+<div class="chart_full" id="facility_point_map">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 1: Free facilities are packed most tightly around the CBD and Carlton, with fewer options on the outer edges.</p>
+<p class="chart_description">Use the buttons to compare water, toilets, and study places by precinct. The pattern changes by category, so the chart is about relative support rather than one fixed winner.</p>
+<div class="facility_switch" role="group" aria-label="Facility supply chart selector">
+<button class="facility_supply_button is-active" type="button" data-facility-need="Water" aria-pressed="true" aria-label="Show water supply chart">Water</button>
+<button class="facility_supply_button" type="button" data-facility-need="Toilets" aria-pressed="false" aria-label="Show toilets supply chart">Toilets</button>
+<button class="facility_supply_button" type="button" data-facility-need="Study places" aria-pressed="false" aria-label="Show study places supply chart">Study places</button>
+</div>
+<div class="chart_full" id="facility_supply_by_precinct">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 2: Facility supply differs strongly by category. Water is the most common support type, while toilets and study places are more limited.</p>
+</div>
+<div class="section">
+<h2>Study and pause support</h2>
+<p>
+            There are three main types of free facilities I counted: drinking fountains,
+            toilets, and study places. The charts below show just how uneven the split is.
+        </p>
+<div class="chart_row paired_charts">
+<div class="chart_card"><p class="chart_description">The lollipop chart compares raw counts by facility type.</p>
+<div id="facility_type_bar_chart">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 3: Drinking fountains dominate the free-support network; study places are the clearest shortage.</p></div>
+<div class="chart_card"><p class="chart_description">This chart splits the 392 facilities into three student-need categories. Water is by far the biggest group.</p>
+<div id="student_need_bar_chart">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 4: More than three quarters of mapped support is water, leaving very little study-place coverage.</p></div>
+</div>
+<div class="stat_callout">
+  <span class="stat_number">16</span>
+  <span class="stat_label">free study places across all of central Melbourne</span>
+</div>
+</div>
+<div class="section">
+<h2>Where supply meets demand</h2>
+<p>
+            Here I compared how many facilities each area has versus how many people are
+            actually moving through it. Some areas look well-supplied until you realise
+            they also get thousands of pedestrians a day.
+        </p>
+<p class="method_note">
+            How to read this chart: dots further right are busier areas, and dots higher up
+            have more free facilities. The lines split the chart into above-average and
+            below-average demand and supply.
+        </p>
+<p class="chart_description">Each dot is one precinct. The lines show the average, so dots in the bottom-right have lots of foot traffic but fewer facilities.</p>
+<div class="chart_full" id="facility_clustering_histogram">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 5: The lower-right area is the main concern: lots of people, but fewer facilities.</p>
+<p class="method_note">How to read this chart: darker blue means more facilities in that category and precinct. Pale cells show weak supply.</p>
+<p class="chart_description">The heatmap compares water, toilet, and study-place supply across precincts. Study places remain low in every precinct.</p>
+<div class="chart_full" id="facility_mix_heatmap">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 6: Water is the main type of support everywhere, while study places stay low.</p>
+</div>
+<blockquote class="insight">
+        Key finding: there are plenty of drinking fountains around the city, but study
+        spaces are really rare. An area can look well-covered on a map and still have no
+        places to sit and work.
+    </blockquote>
+<div class="section">
+<h2>Lunch and afternoon pedestrian activity</h2>
+<p>
+            I used Melbourne's pedestrian sensor data to see when the city actually gets
+            busy. As a student, the key times are morning class start, lunchtime, and the
+            evening peak.
+        </p>
+<p class="chart_description">Circle size encodes average daily pedestrian count at each sensor. The largest circles cluster along Swanston Street and Flinders Street, confirming the CBD Core as the primary movement corridor.</p>
+<div class="chart_full" id="pedestrian_hotspot_map">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 7: The busiest pedestrian spots are around Swanston Street and Flinders Street.</p>
+<p class="chart_description">The line traces average pedestrian count at each hour across all sensors. Activity rises from mid-morning, peaks at 5 PM, with a secondary bump at lunch — directly matching a student's typical day.</p>
+<div class="chart_full" id="pedestrian_hour_line_chart">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 8: Pedestrian activity builds from late morning and peaks around 5 PM.</p>
+</div>
+<div class="section">
+<h2>Evening peak timing</h2>
+<p>
+            I wanted to see exactly when each sensor in the city hits its busiest point.
+            Most of them peak between noon and 6 PM, which is also when students are most
+            likely to need a free place to stop.
+        </p>
+<div class="chart_row single_chart_row">
+<div class="chart_card"><p class="chart_description">Each dot is now one precinct, summarising when its pedestrian sensors usually peak.</p>
+<div id="peak_hour_distribution">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 9: Precincts tend to peak from lunch through the late afternoon, when students are most likely to need free support nearby.</p></div>
+</div>
+<p class="chart_description">This chart compares how busy each area is versus how many free facilities it has. Where the gap is biggest, students have the least support.</p>
+<div class="chart_full" id="pedestrian_demand_by_precinct">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 10: CBD Core is the busiest area, while Flagstaff / West CBD has high demand with fewer facilities.</p>
+</div>
+<div class="section">
+<h2>Final ranking: where can students spend the day?</h2>
+<p>
+            This is the final summary. I ranked each precinct on three student-friendly
+            outcomes: stronger facility support, lower pedestrian pressure, and a smaller
+            supply-demand gap. Each column is converted so being near the top always means
+            a better outcome for students.
+        </p>
+<p class="chart_description">Instead of mapping every nearby point, this chart counts the free facilities within 300 m of busy CBD Core pedestrian sensors.</p>
+<div class="chart_full compact_chart" id="busy_facility_overlay_chart">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 11: Around the busiest CBD Core sensor areas, nearby free support is still mostly drinking fountains; study places remain limited.</p>
+<p class="method_note">How to read this chart: each line is one precinct. Rank 1 is best in every column: more facilities, lower pedestrian pressure, or a smaller supply-demand gap.</p>
+<p class="chart_description">This final chart compares the same precincts across three student-friendly outcomes, so a line that stays high is consistently stronger.</p>
+<div class="chart_full" id="final_ranking_chart">
+<div class="chart_loading"><span>Loading chart...</span></div>
+</div><p class="chart_caption">Chart 12: Carlton and CBD Core remain the strongest overall, while Flagstaff / West CBD falls because low supply meets pressure and no study-place support.</p>
+<div class="conclusion_box">
+<h3>Conclusion</h3>
+<p>
+                Based on my analysis, Carlton and the CBD Core are the best precincts for
+                a student day. Carlton has 125 free facilities and lower foot traffic, which
+                means less competition for resources. The CBD Core gets the most pedestrians,
+                around 700,000 a day, but it also has the most facilities nearby. The main
+                pressure area is Flagstaff / West CBD: only 23 facilities, no study places
+                at all, and much weaker support for the number of people moving through it.
+                The facility mix also shows the imbalance clearly: most mapped support is
+                water, with 302 drinking fountains compared with 74 toilets and only 16
+                study places. So if you just need water or a toilet, Melbourne is pretty
+                well set up for a free day out. But if you need somewhere to actually sit
+                and work, you'll struggle.
+            </p>
+</div>
+</div>
+</main>
+<footer role="contentinfo">
+<p>Created by Yujin Sung | FIT2179 Data Visualisation 2 | Monash University | May 2026</p>
+<p>AI acknowledgement: Generative AI was used minimally for wording and debugging assistance.</p>
+<p>Data sources: <a href="https://data.melbourne.vic.gov.au" target="_blank" rel="noopener">City of Melbourne Open Data Portal</a> facilities and April 2026 pedestrian sensor summaries | <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+<p>Map data copyright <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors, ODbL licence</a></p>
+</footer>
+<script>
+        const facilitySupplySpecs = {
+            "Water": "chart_02_facility_supply_by_precinct.vl.json",
+            "Toilets": "chart_02_facility_supply_toilets.vl.json",
+            "Study places": "chart_02_facility_supply_study_places.vl.json"
+        };
+        let activeFacilityNeed = "Water";
+
+        const charts = [
+            {
+                        "id": "facility_point_map",
+                        "spec": "chart_01_facility_point_map.vl.json",
+                        "description": "This map shows every free student-supporting facility across central Melbourne. Each blue dot is one facility."
+            },
+            {
+                        "id": "facility_supply_by_precinct",
+                        "spec": "chart_02_facility_supply_by_precinct.vl.json",
+                        "description": "Use the buttons to compare water, toilets, and study places by precinct. The pattern changes by category, so the chart is about relative support rather than one fixed winner."
+            },
+            {
+                        "id": "facility_type_bar_chart",
+                        "spec": "chart_04_facility_type_bar_chart.vl.json",
+                        "description": "The lollipop chart compares raw counts by facility type."
+            },
+            {
+                        "id": "student_need_bar_chart",
+                        "spec": "chart_05_student_need_bar_chart.vl.json",
+                        "description": "This chart splits the 392 facilities into three student-need categories. Water is by far the biggest group."
+            },
+            {
+                        "id": "facility_clustering_histogram",
+                        "spec": "chart_06_facility_clustering_histogram.vl.json",
+                        "description": "Each dot is one precinct. The lines show the average, so dots in the bottom-right have lots of foot traffic but fewer facilities."
+            },
+            {
+                        "id": "facility_mix_heatmap",
+                        "spec": "chart_07_facility_mix_heatmap.vl.json",
+                        "description": "The heatmap compares water, toilet, and study-place supply across precincts. Study places remain low in every precinct."
+            },
+            {
+                        "id": "pedestrian_hotspot_map",
+                        "spec": "chart_08_pedestrian_hotspot_map.vl.json",
+                        "description": "Circle size encodes average daily pedestrian count at each sensor. The largest circles cluster along Swanston Street and Flinders Street, confirming the CBD Core as the primary movement corridor."
+            },
+            {
+                        "id": "pedestrian_hour_line_chart",
+                        "spec": "chart_09_pedestrian_hour_line_chart.vl.json",
+                        "description": "The line traces average pedestrian count at each hour across all sensors. Activity rises from mid-morning, peaks at 5 PM, with a secondary bump at lunch — directly matching a student's typical day."
+            },
+            {
+                        "id": "peak_hour_distribution",
+                        "spec": "chart_11_peak_hour_distribution.vl.json",
+                        "description": "Each dot is one precinct, summarising when its pedestrian sensors usually peak."
+            },
+            {
+                        "id": "pedestrian_demand_by_precinct",
+                        "spec": "chart_12_pedestrian_demand_by_precinct.vl.json",
+                        "description": "This chart compares how busy each area is versus how many free facilities it has. Where the gap is biggest, students have the least support."
+            },
+            {
+                        "id": "busy_facility_overlay_chart",
+                        "spec": "chart_13_busy_facility_overlay_map.vl.json",
+                        "description": "This chart counts free facilities within 300 metres of busy CBD Core pedestrian sensors."
+            },
+            {
+                        "id": "final_ranking_chart",
+                        "spec": "chart_14_final_ranking_chart.vl.json",
+                        "description": "This final chart compares the same precincts across three student-friendly outcomes, so a line that stays high is consistently stronger."
+            }
+];
+
+        function updateFacilitySupplyButtons() {
+            document.querySelectorAll(".facility_supply_button").forEach(function (button) {
+                const selected = button.dataset.facilityNeed === activeFacilityNeed;
+                button.classList.toggle("is-active", selected);
+                button.setAttribute("aria-pressed", selected ? "true" : "false");
+            });
+        }
+
+        function loadFacilitySupplyChart() {
+            const chart = charts.find(function (item) {
+                return item.id === "facility_supply_by_precinct";
+            });
+            const chartElement = document.getElementById("facility_supply_by_precinct");
+
+            if (!chart || !chartElement) {
+                return;
+            }
+
+            if (typeof vegaEmbed !== "function") {
+                showCdnError();
+                return;
+            }
+
+            updateFacilitySupplyButtons();
+            chart.loaded = true;
+            chartElement.innerHTML = '<div class="chart_loading"><span>Loading chart...</span></div>';
+
+            vegaEmbed("#facility_supply_by_precinct", facilitySupplySpecs[activeFacilityNeed], {
+                actions: false,
+                renderer: "svg",
+                aria: true,
+                description: chart.description
+            }).then(function () {
+                document.getElementById("facility_supply_by_precinct").querySelector(".chart_loading")?.remove();
+            }).catch(function (error) {
+                const message = error && error.message ? error.message : "Unknown error";
+
+                chartElement.innerHTML =
+                    '<p class="chart_error"><strong>Unable to load ' + facilitySupplySpecs[activeFacilityNeed] +
+                    '</strong><br>Check that this file exists in the same folder and that its data URLs are correct.<br>' +
+                    message + '</p>';
+
+                console.error("[DV2] Failed to load " + facilitySupplySpecs[activeFacilityNeed], error);
+            });
+        }
+
+        document.querySelectorAll(".facility_supply_button").forEach(function (button) {
+            button.addEventListener("click", function () {
+                activeFacilityNeed = button.dataset.facilityNeed;
+                loadFacilitySupplyChart();
+            });
+        });
+
+        function loadChart(chart) {
+            if (chart.loaded) {
+                return;
+            }
+            chart.loaded = true;
+
+            const chartElement = document.getElementById(chart.id);
+            if (!chartElement) {
+                return;
+            }
+
+            if (typeof vegaEmbed !== "function") {
+                showCdnError();
+                return;
+            }
+
+            if (chart.id === "facility_supply_by_precinct") {
+                loadFacilitySupplyChart();
+                return;
+            }
+
+            vegaEmbed("#" + chart.id, chart.spec, {
+                actions: false,
+                renderer: "svg",
+                aria: true,
+                description: chart.description
+            }).then(function () {
+                document.getElementById(chart.id).querySelector(".chart_loading")?.remove();
+            }).catch(function (error) {
+                const message = error && error.message ? error.message : "Unknown error";
+
+                chartElement.innerHTML =
+                    '<p class="chart_error"><strong>Unable to load ' + chart.spec +
+                    '</strong><br>Check that this file exists in the same folder and that its data URLs are correct.<br>' +
+                    message + '</p>';
+
+                console.error("[DV2] Failed to load " + chart.spec, error);
+            });
+        }
+
+        if ("IntersectionObserver" in window) {
+            const chartObserver = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) {
+                        return;
+                    }
+                    const chart = charts.find(function (item) {
+                        return item.id === entry.target.id;
+                    });
+                    if (chart) {
+                        loadChart(chart);
+                    }
+                    observer.unobserve(entry.target);
+                });
+            }, { rootMargin: "240px 0px" });
+
+            charts.forEach(function (chart) {
+                const chartElement = document.getElementById(chart.id);
+                if (chartElement) {
+                    chartObserver.observe(chartElement);
+                }
+            });
+        } else {
+            charts.forEach(loadChart);
+        }
+    </script>
+</body>
+</html>

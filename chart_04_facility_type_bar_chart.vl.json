@@ -1,0 +1,209 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 430,
+  "background": "#ffffff",
+  "title": {
+    "text": "Facility Count by Type",
+    "anchor": "middle",
+    "font": "Inter, Arial, sans-serif",
+    "fontSize": 24,
+    "subtitleFontSize": 16,
+    "color": "#2f3437",
+    "subtitleColor": "#667078",
+    "offset": 10
+  },
+  "data": {
+    "url": "student_free_facilities_map_ready_v4.csv"
+  },
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "count",
+          "as": "facility_count"
+        }
+      ],
+      "groupby": [
+        "facility_type"
+      ]
+    },
+    {
+      "calculate": "datum.facility_type === 'drinking_fountain' ? 'Drinking fountains' : datum.facility_type === 'toilet' ? 'Toilets' : datum.facility_type === 'study_place' ? 'Study places' : datum.facility_type",
+      "as": "facility_label"
+    },
+    {
+      "calculate": "0",
+      "as": "zero"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 7,
+        "opacity": 0.68
+      },
+      "encoding": {
+        "y": {
+          "field": "facility_label",
+          "type": "nominal",
+          "sort": {
+            "field": "facility_count",
+            "order": "descending"
+          },
+          "title": null,
+          "axis": {
+            "labelFontSize": 17,
+            "labelFontWeight": "bold",
+            "labelLimit": 180
+          }
+        },
+        "x": {
+          "field": "zero",
+          "type": "quantitative",
+          "title": "Number of facilities",
+          "scale": {
+            "domain": [
+              0,
+              320
+            ]
+          }
+        },
+        "x2": {
+          "field": "facility_count"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.facility_type === 'study_place'",
+            "value": "#E07A5F"
+          },
+          "value": "#2E86C1"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "filled": true,
+        "size": 420,
+        "stroke": "#ffffff",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "facility_label",
+          "type": "nominal",
+          "sort": {
+            "field": "facility_count",
+            "order": "descending"
+          },
+          "title": null,
+          "axis": {
+            "labelFontSize": 17,
+            "labelFontWeight": "bold",
+            "labelLimit": 180
+          }
+        },
+        "x": {
+          "field": "facility_count",
+          "type": "quantitative",
+          "title": "Number of facilities",
+          "scale": {
+            "domain": [
+              0,
+              320
+            ]
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.facility_type === 'study_place'",
+            "value": "#E07A5F"
+          },
+          "value": "#2E86C1"
+        },
+        "tooltip": [
+          {
+            "field": "facility_label",
+            "type": "nominal",
+            "title": "Facility type"
+          },
+          {
+            "field": "facility_count",
+            "type": "quantitative",
+            "title": "Facilities"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 14,
+        "color": "#2f3437",
+        "fontSize": 16,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "y": {
+          "field": "facility_label",
+          "type": "nominal",
+          "sort": {
+            "field": "facility_count",
+            "order": "descending"
+          },
+          "title": null,
+          "axis": {
+            "labelFontSize": 17,
+            "labelFontWeight": "bold",
+            "labelLimit": 180
+          }
+        },
+        "x": {
+          "field": "facility_count",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              320
+            ]
+          }
+        },
+        "text": {
+          "field": "facility_count",
+          "type": "quantitative"
+        }
+      }
+    }
+  ],
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "config": {
+    "font": "Inter, Arial, sans-serif",
+    "title": {
+      "fontSize": 24,
+      "subtitleFontSize": 16,
+      "anchor": "middle",
+      "color": "#2f3437",
+      "subtitleColor": "#667078",
+      "offset": 10
+    },
+    "axis": {
+      "labelFont": "Inter, Arial, sans-serif",
+      "titleFont": "Inter, Arial, sans-serif",
+      "labelColor": "#384046",
+      "titleColor": "#384046",
+      "gridColor": "#eef0f2",
+      "labelFontSize": 15,
+      "titleFontSize": 16,
+      "titleFontWeight": "bold"
+    },
+    "view": {
+      "stroke": null
+    }
+  }
+}
